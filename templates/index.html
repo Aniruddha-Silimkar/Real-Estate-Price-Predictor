@@ -1,0 +1,339 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Mumbai Property Price Predictor</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="workspace" aria-label="Property price predictor">
+        <div class="intro">
+          <p class="eyebrow">Mumbai real estate</p>
+          <h1>Price prediction for smarter property decisions.</h1>
+          <p class="summary">
+            Estimate residential property value using the trained dataset model and verified location coverage.
+          </p>
+          <div class="status-strip" aria-label="Model status">
+            <span>{{ model_name }}</span>
+            <span>{{ locations_count }} locations</span>
+            <span>Live API</span>
+          </div>
+        </div>
+
+        <form class="predictor-panel" id="predictorForm" autocomplete="off">
+          <div class="field field-wide location-field">
+            <label for="location">Location</label>
+            <input
+              id="location"
+              name="location"
+              type="text"
+              placeholder="Start typing, e.g. Andheri West"
+              aria-autocomplete="list"
+              aria-expanded="false"
+              aria-controls="locationSuggestions"
+              required
+            >
+            <input id="selectedLocation" name="selectedLocation" type="hidden">
+            <div class="suggestions" id="locationSuggestions" role="listbox"></div>
+            <p class="field-hint" id="locationHint">Choose location</p>
+          </div>
+
+          <div class="field">
+            <label for="area">Area</label>
+            <div class="input-with-unit">
+              <input id="area" name="area" type="number" min="1" step="1" value="750" required>
+              <span>sqft</span>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="bhk_type">BHK</label>
+            <select id="bhk_type" name="bhk_type" required>
+              <option value="Studio/1 RK">Studio/1 RK</option>
+              <option value="1 RK">1 RK</option>
+              <option value="1 BHK">1 BHK</option>
+              <option value="2 BHK" selected>2 BHK</option>
+              <option value="3 BHK">3 BHK</option>
+              <option value="4 BHK">4 BHK</option>
+              <option value="5 BHK">5 BHK</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="furnishing">Furnishing</label>
+            <select id="furnishing" name="furnishing" required>
+              <option value="Unfurnished">Unfurnished</option>
+              <option value="Semi-Furnished" selected>Semi-Furnished</option>
+              <option value="Furnished">Furnished</option>
+              <option value="Unknown">Unknown</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="bathroom">Bathrooms</label>
+            <input id="bathroom" name="bathroom" type="number" min="1" step="1" value="2" required>
+          </div>
+
+          <button class="predict-button" id="predictButton" type="submit">
+            <span>Predict Price</span>
+            <span class="button-arrow" aria-hidden="true">-></span>
+          </button>
+        </form>
+      </section>
+
+      <section class="insight-grid" aria-live="polite">
+        <div class="result-panel" id="resultPanel">
+          <p class="panel-label">Estimate</p>
+          <div class="empty-state" id="emptyState">
+            <span class="pulse-line"></span>
+            <p>Your predicted price will appear here after selecting a location.</p>
+          </div>
+          <div class="result-content hidden" id="resultContent">
+            <p class="selected-location" id="resultLocation"></p>
+            <h2 id="resultPrice">Rs 0 Cr</h2>
+            <p class="rupee-price" id="resultRupees"></p>
+            <p class="model-used" id="resultModel"></p>
+            <p class="warning-note" id="resultNote"></p>
+          </div>
+        </div>
+
+        <div class="trend-panel" id="trendPanel">
+          <p class="panel-label">Market Signal</p>
+          <div class="trend-empty" id="trendEmpty">
+            <span class="trend-dot"></span>
+            <p>Select a location to compare its price-per-sqft trend with the Mumbai baseline.</p>
+          </div>
+          <div class="trend-content hidden" id="trendContent">
+            <div class="trend-header">
+              <div>
+                <p class="trend-location" id="trendLocation"></p>
+                <h2 id="trendPosition">Near baseline</h2>
+              </div>
+              <span class="trend-badge" id="trendBadge">0%</span>
+            </div>
+            <div class="meter" aria-hidden="true">
+              <span id="trendMeter"></span>
+            </div>
+            <div class="trend-stats">
+              <div>
+                <span>Location rate</span>
+                <strong id="locationRate">Rs 0/sqft</strong>
+              </div>
+              <div>
+                <span>Mumbai baseline</span>
+                <strong id="globalRate">Rs 0/sqft</strong>
+              </div>
+            </div>
+            <p class="trend-summary" id="trendSummary"></p>
+          </div>
+        </div>
+
+        <div class="map-panel">
+          <div>
+            <p class="panel-label">Coverage Map</p>
+            <h2>Locations across Mumbai/MMR</h2>
+          </div>
+          <img src="/map-image" alt="Mumbai dataset location coverage map">
+        </div>
+      </section>
+
+      <section class="similar-panel" aria-label="Similar properties">
+        <div class="comparison-header">
+          <div>
+            <p class="panel-label">Similar Properties</p>
+            <h2>Comparable listings from the dataset</h2>
+          </div>
+        </div>
+
+        <div class="comparison-empty" id="similarEmpty">
+          <p>Similar listings will appear after a prediction is generated.</p>
+        </div>
+
+        <div class="comparison-table-wrap hidden" id="similarTableWrap">
+          <table class="comparison-table similar-table">
+            <thead>
+              <tr>
+                <th>Property</th>
+                <th>Price</th>
+                <th>Area</th>
+                <th>Details</th>
+                <th>Rate</th>
+                <th>Link</th>
+              </tr>
+            </thead>
+            <tbody id="similarRows"></tbody>
+          </table>
+        </div>
+        <p class="field-hint similar-status" id="similarHint">Uses selected location, area, BHK, furnishing, and bathroom values.</p>
+      </section>
+
+      <!-- CHARTS MODULE START: EDA charts. Delete this section plus /chart-data and chart JS/CSS to revert. -->
+      <section class="charts-panel" aria-label="Dataset charts">
+        <div class="comparison-header">
+          <div>
+            <p class="panel-label">Data Visuals</p>
+            <h2>Graphical view of market patterns</h2>
+          </div>
+        </div>
+        <div class="chart-grid">
+          <div class="chart-card">
+            <h3>BHK vs Median Price</h3>
+            <div class="chart-box">
+              <canvas id="bhkMedianChart"></canvas>
+            </div>
+          </div>
+          <div class="chart-card">
+            <h3>Top 10 Locations by Price/sqft</h3>
+            <div class="chart-box">
+              <canvas id="topLocationRateChart"></canvas>
+            </div>
+          </div>
+        </div>
+      </section>
+      <!-- CHARTS MODULE END -->
+
+      <section class="comparison-panel" aria-label="Location comparison">
+        <div class="comparison-header">
+          <div>
+            <p class="panel-label">Location Comparison</p>
+            <h2>Compare the same property across Mumbai locations</h2>
+          </div>
+          <button class="compare-button" id="compareButton" type="button">Compare</button>
+        </div>
+
+        <div class="compare-locations-grid">
+          <div class="field compare-location-field">
+            <label for="compareLocation1">Location 1</label>
+            <input
+              id="compareLocation1"
+              class="compare-location-input"
+              type="text"
+              placeholder="Start typing, e.g. Andheri West"
+              aria-autocomplete="list"
+              aria-expanded="false"
+              aria-controls="compareSuggestions1"
+            >
+            <input class="compare-selected-location" type="hidden">
+            <div class="suggestions compare-suggestions" id="compareSuggestions1" role="listbox"></div>
+            <p class="field-hint">Choose location</p>
+          </div>
+
+          <div class="field compare-location-field">
+            <label for="compareLocation2">Location 2</label>
+            <input
+              id="compareLocation2"
+              class="compare-location-input"
+              type="text"
+              placeholder="Start typing, e.g. Borivali West"
+              aria-autocomplete="list"
+              aria-expanded="false"
+              aria-controls="compareSuggestions2"
+            >
+            <input class="compare-selected-location" type="hidden">
+            <div class="suggestions compare-suggestions" id="compareSuggestions2" role="listbox"></div>
+            <p class="field-hint">Choose location</p>
+          </div>
+
+          <div class="field compare-location-field">
+            <label for="compareLocation3">Location 3</label>
+            <input
+              id="compareLocation3"
+              class="compare-location-input"
+              type="text"
+              placeholder="Start typing, e.g. Thane West"
+              aria-autocomplete="list"
+              aria-expanded="false"
+              aria-controls="compareSuggestions3"
+            >
+            <input class="compare-selected-location" type="hidden">
+            <div class="suggestions compare-suggestions" id="compareSuggestions3" role="listbox"></div>
+            <p class="field-hint">Optional</p>
+          </div>
+        </div>
+        <p class="field-hint compare-status" id="compareHint">Select at least 2 locations to compare.</p>
+
+        <div class="comparison-empty" id="comparisonEmpty">
+          <p>Comparison results will use the area, BHK, furnishing, and bathroom values from the predictor form.</p>
+        </div>
+
+        <div class="comparison-table-wrap hidden" id="comparisonTableWrap">
+          <!-- CHARTS MODULE START: location comparison bar chart. -->
+          <div class="comparison-chart-card" id="comparisonChartCard">
+            <h3>Predicted Price Comparison</h3>
+            <div class="comparison-chart-box">
+              <canvas id="locationComparisonChart"></canvas>
+            </div>
+          </div>
+          <!-- CHARTS MODULE END -->
+          <table class="comparison-table">
+            <thead>
+              <tr>
+                <th>Location</th>
+                <th>Predicted Price</th>
+                <th>Location Rate</th>
+                <th>Market Signal</th>
+                <th>Label</th>
+              </tr>
+            </thead>
+            <tbody id="comparisonRows"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="budget-panel" aria-label="Budget finder">
+        <div class="comparison-header">
+          <div>
+            <p class="panel-label">Budget Finder</p>
+            <h2>Find locations that match your budget</h2>
+          </div>
+          <button class="budget-button" id="budgetButton" type="button">Find Locations</button>
+        </div>
+
+        <div class="budget-controls">
+          <div class="field">
+            <label for="budgetCr">Budget</label>
+            <div class="input-with-unit">
+              <input id="budgetCr" type="number" min="0.01" step="0.01" value="1.5">
+              <span>Cr</span>
+            </div>
+          </div>
+          <div class="field">
+            <label for="budgetLimit">Results</label>
+            <select id="budgetLimit">
+              <option value="8">8 locations</option>
+              <option value="12" selected>12 locations</option>
+              <option value="20">20 locations</option>
+            </select>
+          </div>
+        </div>
+        <p class="field-hint budget-status" id="budgetHint">Uses the area, BHK, furnishing, and bathroom values from the predictor form.</p>
+
+        <div class="comparison-empty" id="budgetEmpty">
+          <p>Matching locations will appear here with the closest affordable options first.</p>
+        </div>
+
+        <div class="comparison-table-wrap hidden" id="budgetTableWrap">
+          <table class="comparison-table budget-table">
+            <thead>
+              <tr>
+                <th>Location</th>
+                <th>Predicted Price</th>
+                <th>Budget Gap</th>
+                <th>Market Signal</th>
+                <th>Fit</th>
+              </tr>
+            </thead>
+            <tbody id="budgetRows"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+
+    <!-- CHARTS MODULE START: Chart.js dependency. -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- CHARTS MODULE END -->
+    <script src="{{ url_for('static', filename='app.js') }}"></script>
+  </body>
+</html>

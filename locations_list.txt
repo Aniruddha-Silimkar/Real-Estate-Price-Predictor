@@ -1,0 +1,371 @@
+90 Feet Road
+Aarey Colony
+Adarsh Nagar Malad West
+Agarwal Market
+Agashi
+Agripada
+Akurli Nagar
+Akurli Road
+Amar Nagar Mulund West
+Ambadi
+Ambernath West
+Ambivali
+Amboli
+Anand Nagar Andheri West
+Andheri
+Andheri East
+Andheri West
+Antop Hill
+Asalpha
+Ashok Nagar Borivali West
+Ashok Nagar Kandivali East
+Bamanpuri
+Bandra
+Bandra East
+Bandra Kurla Complex
+Bandra West
+Bane Compound
+Bangur Nagar
+Behram Baug
+Best Colony Ghatkopar East
+Beverly Park
+Bhakti Park
+Bhandup
+Bhandup Complex
+Bhandup East
+Bhandup West
+Bhavani Nagar Marol
+Bhawani Sankar
+Bhayandar
+Bhayandar East
+Bhayandar West
+Bhayander (West)
+Bhilepada Khopoli
+Bhoiwada
+Bima Nagar
+Bolinj
+Borivali
+Borivali East
+Borivali West
+Byculla
+Byculla East
+Byculla West
+CGS Colony Kanjurmarg East
+Central Avenue Road
+Chakala
+Chakala Industrial Area MIDC
+Chandan Shanti
+Chandivali
+Charai
+Charkop Gaon
+Charni Road
+Chedda Nagar
+Chembur
+Chembur East
+Chembur West
+Chhadva Nagar
+Chinchpada
+Chinchpokli
+Chintamani Vihar Virar West
+Christian Gaon
+Chulne
+Chunabhatti
+Colaba
+Collector Colony
+Cumballa Hill
+DN Nagar
+Dadar
+Dadar (West)
+Dadar East
+Dadar East - Naigaon
+Dadar Parsi Colony
+Dadar West
+Dahanukar Wadi
+Dahisar
+Dahisar East
+Dahisar West
+Dattapada
+Daulat Nagar Borivali East
+Deonar Chembur
+Deonar Govandi East
+Dev Nagar
+Devala Pada
+Dhanji Wadi
+Dindoshi
+Dongarpada Road
+Dongri
+Dr Charatsingh Colony
+E Block BKC
+Ekta Nagar Kandivali West
+Evershine Millennium Paradise
+Evershine Nagar
+Fort
+Four Bungalows
+Gaikwad Nagar Malvani
+Gamadia Colony
+Gandhi Nagar Bandra East
+Ganesh Nagar Kalaram Nagar
+Garodia Nagar
+Gautam Nagar Borivali West
+Gavanpada Mulund East
+Ghatkopar
+Ghatkopar East
+Ghatkopar West
+Ghatla
+Girgaon
+Gokuldham Colony Goregaon East
+Gorai 1
+Goregaon East
+Goregaon West
+Grant Road
+Gulmohar Road
+Gundavali Gaothan
+Haji Ali
+Hari Om Nagar
+Hill Road
+Hiranandani Gardens
+IC Colony
+Indira Nagar Tilak Nagar
+Irani Wadi
+JB Nagar
+JP Road
+JVPD Scheme
+Jacob Circle
+Jankalyan Nagar
+Jarimari
+Jawahar Nagar Goregaon West
+Jay Prakash Nagar Goregaon East
+Jaydev Singh Nagar
+Jogeshwari
+Jogeshwari East
+Jogeshwari Vikhroli Link Road
+Jogeshwari West
+Juhu
+Juhu Lane
+Juhu Scheme
+Juhu Tara Road
+Kala Nagar
+Kalbadevi
+Kalina
+Kamala Nagar Vile Parle West
+Kamgaar Nagar Kurla
+Kanchpada
+Kandarpada
+Kandivali East
+Kandivali West
+Kanjurmarg
+Kanjurmarg East
+Kanjurmarg West
+Kannamwar Nagar 1
+Kannamwar Nagar 2
+Karjat
+Kemps Corner Grant Road
+Khar Danda
+Khar East
+Khar West
+Kharghar
+Koldongri Vile Parle East
+Kondivita
+Konkani Pada
+Kosamgo Nagar
+Krishna Nagar Powai
+Kurla
+Kurla East
+Kurla West
+LBS Road
+LIC Colony Borivali West
+Lal Bahadur Shastri Road
+Lal Baug
+Liberty Garden
+Lokhandwala Complex Andheri West
+Lokhandwala Township Kandivali East
+Lower Govind Nagar
+Lower Parel
+Lower Parel West
+MHADA Colony Chandivali
+MHADA Colony Mulund East
+Madanpura
+Madhuban Township
+Magathane
+Mahada Colony Andheri West
+Mahajan Wadi
+Mahalakshmi
+Mahalaxmi Sindhi Colony
+Mahavir Nagar Kandivali West
+Mahim
+Mahim West
+Malad East
+Malad West
+Mamledarwadi
+Mandvi
+Marine Drive
+Marine Lines
+Marine Lines East
+Marol
+Marve Road
+Masjid Bandar
+Masjid Bunder
+Matunga
+Matunga East
+Matunga West
+Mazgaon
+Mhada Vanrai Colony
+Mhatre Wadi Dahisar West
+Mindspace
+Mira Bhayandar
+Mira Road
+Mira Road Area
+Mira Road East
+Mitha Nagar
+Mithchowki
+Mogra Pada
+Motilal Nagar
+Mukund Nagar Dharavi
+Mulund
+Mulund East
+Mulund West
+Mumbai
+Mumbai Central
+Mumbai Highway
+Munshi Nagar
+Mustafa Bazar
+Nagpada
+Nahur East
+Nala Sopara
+Nalasopara (West)
+Nalasopara East
+Nalasopara West
+Napean Sea Road
+Navghar Mulund East
+Navghar Naka
+Navy Colony
+Nehru Nagar Kanjurmarg East
+Nehru Nagar Kurla
+Netaji Subhash Nagar
+New MHB Colony
+North Avenue
+Old Nagardas Road
+Orlem
+Oshiwara
+PL Lokhande Marg
+Palghar Naigaon
+Palghar Naigaon East
+Pali Hill
+Pandurang Wadi Goregaon East
+Pant Nagar
+Paranjape Nagar Ashok Nagar
+Parekh Nagar Kandivali West
+Parel
+Park Road
+Patel Nagar Kandivali West
+Patel Wadi
+Patwardhan Colony
+Pawan Baug
+Pirojshanagar
+Pleasant Park
+Poisar
+Police Colony Kurla East
+Poonam Gardens
+Powai
+Prabhadevi
+Prem Nagar Goregaon West
+RCF Colony
+Raheja Housing and Commercial Complex
+Railway Colony Andheri East
+Rajendra Nagar
+Rambaug Powai
+Ratan Nagar Four Bungalows
+Road No. 12
+Royal Palms Estate
+Sagar Prasad Society
+Sahakar Nagar Andheri West
+Saibaba Nagar Borivali West
+Saki Vihar Road
+Samata Nagar Thakur Village
+Sangeet Samrat Naushad Ali Road
+Santacruz
+Santacruz East
+Santacruz West
+Santosh Nagar
+Santosh Nagar Bandra West
+Saraswat Colony Mahim West
+Saraswat Colony Potohar Nagar
+Sarvodaya Nagar Mulund West
+Sector 2 Charkop
+Sector 8 Charkop
+Sector 9 Charkop
+Sewri
+Shailendra Nagar
+Shankar Lane
+Shastri Nagar Andheri West
+Shastri Nagar Mitha Nagar
+Shell Colony
+Sher E Punjab Society
+Shirdi Nagar Bhayandar East
+Shivaji Nagar Bhandup West
+Shivaji Park
+Shyam Nagar Jogeshwari East
+Siddharth Nagar Goregaon West
+Siddharth Nagar Mulund West
+Siddick ibrahim Mansion
+Silver Park
+Sindhi Society Chembur
+Sion
+Sion Chunabhatti
+Sion East
+Sion Panvel Expressway
+Sion West
+Somwari Bazar
+Subhash Nagar Bhandup West
+Subhash Road
+Sukarwadi
+Sundar Nagar Santacruz East
+Sundervan Complex
+Suresh Nagar Andheri
+Swami Vivekanand Road
+Swapna Nagari
+Swastik Park
+Tagore Nagar
+Tambe Nagar
+Tardeo
+Tilak Nagar Chembur
+Tulsi Pipe Road
+Udyog Nagar
+Ulhasnagar
+Umerkhadi
+Unnat Nagar Goregaon West
+Unnat Nagar Jay Prakash Nagar
+Upper Govind Nagar
+Upper Worli
+Vakola
+Vasai
+Vasai East
+Vasai West
+Veera Desai Industrial Estate
+Versova
+Versova Andheri West
+Versova Marg
+Vijay Nagar Andheri East
+Vijaykar Wadi
+Vikhroli
+Vikhroli East
+Vikhroli Village
+Vikhroli West
+Vile Parle East
+Vile Parle West
+Vinay Nagar
+Virar
+Virar East
+Virar West
+Vishnu Nagar
+Vithalwadi
+Wadala
+Wadala East
+Wadala West
+Walkeshwar Road
+Worli
+Worli Naka
+Yari Road
+Yashwant Nagar Goregaon West
+bandivali shelu
+sandrust Road / Noorbaug Mazgoan
