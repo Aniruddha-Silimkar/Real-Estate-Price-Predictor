@@ -1,1 +1,1 @@
-window.API_BASE_URL = "https://your-render-backend-url.onrender.com";
+window.API_BASE_URL = "https://real-estate-price-predictor-pj2e.onrender.com/";
