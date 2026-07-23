@@ -1,4 +1,5 @@
 import csv
+import os
 import re
 from difflib import get_close_matches
 from pathlib import Path
@@ -28,6 +29,7 @@ PRICE_NOTE = (
 )
 
 app = Flask(__name__)
+FRONTEND_ORIGIN = os.environ.get("FRONTEND_ORIGIN", "*")
 
 bundle = joblib.load(MODEL_PATH)
 model = bundle["model"]
@@ -45,6 +47,14 @@ locations = sorted(
 )
 final_estimator = model.named_steps["model"] if hasattr(model, "named_steps") else model
 property_records = load_property_records(PROPERTIES_PATH)
+
+
+@app.after_request
+def add_cors_headers(response):
+    response.headers["Access-Control-Allow-Origin"] = FRONTEND_ORIGIN
+    response.headers["Access-Control-Allow-Headers"] = "Content-Type"
+    response.headers["Access-Control-Allow-Methods"] = "GET, POST, OPTIONS"
+    return response
 
 
 def simplify_location_text(value):

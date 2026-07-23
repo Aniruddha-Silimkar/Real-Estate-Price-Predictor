@@ -43,12 +43,25 @@ const topLocationRateChartCanvas = document.querySelector("#topLocationRateChart
 const locationComparisonChartCanvas = document.querySelector("#locationComparisonChart");
 // CHARTS MODULE END
 
+const API_BASE_URL = (window.API_BASE_URL || "").replace(/\/$/, "");
 const activeControllers = new Map();
 // CHARTS MODULE START: chart instances.
 let bhkMedianChart = null;
 let topLocationRateChart = null;
 let locationComparisonChart = null;
 // CHARTS MODULE END
+
+function apiUrl(path) {
+  return `${API_BASE_URL}${path}`;
+}
+
+function apiFetch(path, options) {
+  return fetch(apiUrl(path), options);
+}
+
+document.querySelectorAll("[data-api-src]").forEach((element) => {
+  element.src = apiUrl(element.dataset.apiSrc);
+});
 
 function formatRupees(value) {
   return new Intl.NumberFormat("en-IN", {
@@ -130,7 +143,7 @@ async function fetchLocationSuggestions(query, controllerKey = "main") {
   const controller = new AbortController();
   activeControllers.set(controllerKey, controller);
   const params = new URLSearchParams({ q: query, limit: "8" });
-  const response = await fetch(`/locations?${params.toString()}`, {
+  const response = await apiFetch(`/locations?${params.toString()}`, {
     signal: controller.signal,
   });
 
@@ -249,7 +262,7 @@ async function loadDatasetCharts() {
     return;
   }
 
-  const response = await fetch("/chart-data");
+  const response = await apiFetch("/chart-data");
   if (!response.ok) {
     throw new Error("Unable to load chart data");
   }
@@ -471,7 +484,7 @@ async function loadSimilarProperties(payload) {
   setSimilarMessage("Finding comparable listings...");
 
   try {
-    const response = await fetch("/similar-properties", {
+    const response = await apiFetch("/similar-properties", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ ...payload, limit: 5 }),
@@ -600,7 +613,7 @@ form.addEventListener("submit", async (event) => {
   predictButton.querySelector("span").textContent = "Predicting";
 
   try {
-    const response = await fetch("/predict", {
+    const response = await apiFetch("/predict", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(payload),
@@ -650,7 +663,7 @@ compareButton.addEventListener("click", async () => {
   compareButton.textContent = "Comparing";
 
   try {
-    const response = await fetch("/compare-locations", {
+    const response = await apiFetch("/compare-locations", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(payload),
@@ -693,7 +706,7 @@ budgetButton.addEventListener("click", async () => {
   budgetButton.textContent = "Finding";
 
   try {
-    const response = await fetch("/budget-finder", {
+    const response = await apiFetch("/budget-finder", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(payload),
