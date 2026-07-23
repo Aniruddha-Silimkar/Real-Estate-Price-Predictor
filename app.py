@@ -29,7 +29,7 @@ PRICE_NOTE = (
 )
 
 app = Flask(__name__)
-FRONTEND_ORIGIN = os.environ.get("FRONTEND_ORIGIN", "*")
+FRONTEND_ORIGIN = os.environ.get("FRONTEND_ORIGIN", "*").rstrip("/")
 
 bundle = joblib.load(MODEL_PATH)
 model = bundle["model"]
